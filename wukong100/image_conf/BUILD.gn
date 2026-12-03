@@ -14,23 +14,31 @@
 import("//build/ohos.gni")
 
 if (is_asan) {
-ohos_copy("system_image_conf_for_asan") {
-  sources = [ "system_image_conf.txt" ]
-  outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
-}
+  ohos_copy("system_image_conf_for_asan") {
+    if (erofs_enable) {
+      sources = [ "erofs/system_image_conf.txt" ]
+    } else {
+      sources = [ "system_image_conf.txt" ]
+    }
+    outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
+  }
 
-ohos_copy("ramdisk_image_conf_for_asan") {
-  sources = [ "ramdisk_image_conf.txt" ]
-  outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
-}
+  ohos_copy("ramdisk_image_conf_for_asan") {
+    sources = [ "ramdisk_image_conf.txt" ]
+    outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
+  }
 
-ohos_copy("updater_ramdisk_image_conf_for_asan") {
-  sources = [ "updater_ramdisk_image_conf.txt" ]
-  outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
-}
+  ohos_copy("updater_ramdisk_image_conf_for_asan") {
+    sources = [ "updater_ramdisk_image_conf.txt" ]
+    outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
+  }
 } else {
   ohos_copy("system_image_conf") {
-    sources = [ "system_image_conf.txt" ]
+    if (erofs_enable) {
+      sources = [ "erofs/system_image_conf.txt" ]
+    } else {
+      sources = [ "system_image_conf.txt" ]
+    }
     outputs = [ "${product_output_dir}/imagesconf/{{source_file_part}}" ]
   }
   ohos_copy("userdata_image_conf") {
@@ -50,6 +58,6 @@ group("custom_image_conf") {
     deps = [
       ":system_image_conf",
       ":userdata_image_conf",
-    ] 
+    ]
   }
 }
