@@ -529,6 +529,19 @@
           "features": []
         }
       ]
+    },
+    {
+      "subsystem": "distributeddatamgr",
+      "components": [
+        {
+          "component": "file_share",
+          "features": []
+        },
+        {
+          "component": "preferences",
+          "features": []
+        }
+      ]
     }
   ]
 }
