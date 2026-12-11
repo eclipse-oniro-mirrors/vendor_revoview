@@ -180,6 +180,18 @@
         {
           "component": "drivers_devhost",
           "features": []
+        },
+        {
+          "component": "drivers_peripheral_pin_auth",
+          "features": [
+            "drivers_peripheral_pin_auth_enable_tee = true"
+          ]
+        },
+        {
+          "component": "drivers_peripheral_user_auth",
+          "features": [
+            "drivers_peripheral_user_auth_enable_tee = true"
+          ]
         }
       ]
     },
@@ -540,6 +552,15 @@
         },
         {
           "component": "preferences",
+          "features": []
+        }
+      ]
+    },
+    {
+      "subsystem": "useriam",
+      "components": [
+        {
+          "component": "useriam_ta",
           "features": []
         }
       ]
