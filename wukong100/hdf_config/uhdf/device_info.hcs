@@ -166,6 +166,30 @@
                     serviceName = "scsi_peripheral_ddk_service";
                 }
             }
+            audio_ddk_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    moduleName = "libaudio_ddk_driver.z.so";
+                    serviceName = "audio_ddk_service";
+                }
+            }
+            blockstorage_ddk_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    moduleName = "libblockstorage_ddk_driver.z.so";
+                    serviceName = "block_storage_peripheral_ddk_service";
+                }
+            }
+            network_ddk_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 100;
+                    moduleName = "libnetwork_ddk_driver.z.so";
+                    serviceName = "network_peripheral_ddk_service";
+                }
+            }
         }
         power :: host {
             hostName = "power_host";
