@@ -18,5 +18,5 @@ selinux_build_path_ext_updater = "default"
 
 if (erofs_enable) {
   selinux_build_path_ext =
-      "base/security/selinux_adapter/sepolicy/ohos_product/erofs_overlay"
+      "vendor/revoview/wukong100/sepolicy/ohos_product/erofs_overlay"
 }

@@ -4,6 +4,7 @@
       "module_list": [
         "//vendor/revoview/wukong100/default_app_config:default_app_config",
         "//vendor/revoview/wukong100/overlay_config:overlay_mount_para",
+        "//vendor/revoview/wukong100/overlay_config/basic_test:basic_test",
         "//vendor/revoview/wukong100/image_conf:custom_image_conf",
         "//vendor/revoview/wukong100/preinstall-config:preinstall-config",
         "//vendor/revoview/wukong100/resourceschedule:resourceschedule",

@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0
+
+import("//build/ohos.gni")
+
+group("basic_test") {
+  if (erofs_enable) {
+    deps = [
+      ":basicTest",
+      ":run_storage_5g.sh",
+    ]
+  }
+}
+
+if (erofs_enable) {
+  ohos_executable("basicTest") {
+    sources = [ "basic_test.c" ]
+    install_enable = true
+    install_images = [ system_base_dir ]
+    module_install_dir = "bin"
+    part_name = "product_wukong100"
+    subsystem_name = "product_wukong100"
+  }
+
+  ohos_prebuilt_executable("run_storage_5g.sh") {
+    source = "run_storage_5g.sh"
+    install_enable = true
+    install_images = [ system_base_dir ]
+    module_install_dir = "bin"
+    part_name = "product_wukong100"
+    subsystem_name = "product_wukong100"
+  }
+}
