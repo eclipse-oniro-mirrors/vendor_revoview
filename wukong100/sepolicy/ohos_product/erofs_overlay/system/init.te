@@ -1,0 +1,134 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+ohos_only(`
+# Public neverallows still apply to the product policy.
+# Verify the F2FS superblock flags before touching the store.
+allow init data_file:dir ioctl;
+allowxperm init data_file:dir ioctl 0xf50c;
+
+allow init data_overlay_file:dir {
+    add_name create getattr open read remove_name rename rmdir search setattr write relabelfrom relabelto
+};
+allow init data_overlay_file:file {
+    create getattr open read rename setattr unlink write relabelto
+};
+# OverlayFS probes RENAME_WHITEOUT and removes the temporary character node.
+type_transition init data_overlay_file:chr_file erofs_overlay_whiteout;
+allow init erofs_overlay_whiteout:chr_file unlink;
+allow appspawn data_overlay_file:dir search;
+
+# Preserve each lower root label on the upper directory.
+allow init sys_prod_file:dir { getattr mounton search };
+allow init { rootfs system_file vendor_file sys_prod_file }:dir { open read relabelto };
+allow init system_file:dir { getattr mounton open read search };
+allow init system_bin_file:dir { getattr search open read };
+# Init mounts the EROFS overlay over the existing vendor root.
+typeattribute init vendor_file_violator_dir_mounton;
+allow init vendor_file:dir { search getattr open read mounton relabelto };
+
+# Backing-inode checks use the mount creator, independently of the caller.
+# Keep caller execution transitions unchanged: no execute_no_trans grant here.
+allow init hdf_ctx_file:file { open read };
+allow init etc_file:dir search;
+allow appspawn etc_file:dir search;
+allow teecd etc_file:dir search;
+# OverlayFS reads lower xattrs with init credentials, including metacopy checks.
+# Init needs the /vendor/bin directory attributes when starting HDF hosts.
+typeattribute init vendor_bin_file_violator_dir_getattr;
+allow init vendor_bin_file:dir getattr;
+
+# Firmware files under /vendor can carry the generic vendor_file label.
+typeattribute init vendor_file_violator_file_getattr;
+typeattribute init vendor_file_violator_file_open;
+typeattribute init vendor_file_violator_file_read;
+allow init vendor_file:file { getattr open read };
+
+# Keep the existing vendor-link, TEE and drawing-sample restrictions intact.
+allow init {
+    system_file_attr sys_prod_file_attr rootfs_file_attr
+    -drawing_engine_sample -drawing_sample_replayer
+}:{ dir file lnk_file } getattr;
+allow init {
+    vendor_file_attr -tee_src_file -tee_srv_sec_file -tee_drv_sec_file
+    -vendor_bin_file
+}:dir getattr;
+allow init {
+    vendor_file_attr -tee_src_file -tee_srv_sec_file -tee_drv_sec_file -vendor_file
+}:file getattr;
+allow init {
+    vendor_file_attr -vendor_file -vendor_bin_file -vendor_etc_file
+    -tee_src_file -tee_srv_sec_file -tee_drv_sec_file
+}:lnk_file getattr;
+
+# Runtime reads are also checked against init on the real lower/upper inode.
+# Cover the four original partition label families, including specialized
+# configuration, profile, resource, executable and library types. These are
+# backing read/mapping permissions, not a grant to modify the original types.
+allow init {
+    system_file_attr sys_prod_file_attr rootfs_file_attr
+    -drawing_engine_sample -drawing_sample_replayer
+}:dir { open read search };
+allow init {
+    system_file_attr sys_prod_file_attr rootfs_file_attr
+    -drawing_engine_sample -drawing_sample_replayer
+}:file { map open read };
+allow init {
+    system_file_attr sys_prod_file_attr rootfs_file_attr
+    -drawing_engine_sample -drawing_sample_replayer
+}:lnk_file read;
+
+# The vendor separation rules expose explicit exception attributes. Apply them
+# to the existing mount creator without changing other domains or neverallows.
+allow init {
+    vendor_file_attr -tee_src_file -tee_srv_sec_file -tee_drv_sec_file
+    -vendor_etc_ressched_file -vendor_etc_vulkan_file -vendor_bin_file
+}:dir { open read search };
+allow init {
+    vendor_file_attr -tee_src_file -tee_srv_sec_file -tee_drv_sec_file
+    -vendor_etc_ressched_file -vendor_etc_vulkan_file -vendor_file -vendor_bin_file -vendor_etc_file
+}:file { map open read };
+allow init {
+    vendor_file_attr -vendor_file -vendor_bin_file -vendor_etc_file
+    -tee_src_file -tee_srv_sec_file -tee_drv_sec_file
+}:lnk_file read;
+
+# These configuration types have stricter contracts than ordinary resources.
+# Resource scheduling needs traversal/read only; Vulkan forbids file mappings.
+allow init vendor_etc_vulkan_file:file { open read };
+
+# The supplied boot log records the init backing execute check rejecting
+# /system/bin/usage_report. The process still uses its existing caller domain.
+allow init usage_report_exec:file execute;
+# appspawn executes pid_ns_init when establishing a PID namespace; RenderService
+# executes render_process for its worker. Their caller policies remain in charge
+# of transitions; init only supplies the real-inode execute check for overlay.
+allow init { pid_ns_init_exec render_process_exec }:file execute;
+# wukong is started from the shell domain; init only supplies the real-inode
+# execute check for overlay. Its caller policy remains in charge of transitions.
+allow init wukong_exec:file execute;
+
+debug_only(`
+# Copy-up in debug builds uses the mount creator and preserves the lower labels.
+typeattribute init rgm_violator_ohos_isula;
+typeattribute init vendor_file_violator_dir;
+typeattribute init vendor_file_violator_file;
+
+allow init { system_file_attr -updater_file }:dir { add_name create write setattr rename remove_name rmdir };
+# Copy-up moves these directories from workdir into their upper parents.
+allow init { system_bin_file system_lib_file }:dir reparent;
+allow init { system_file_attr -updater_file }:file { create write setattr rename unlink };
+allow init vendor_file:dir { add_name create write setattr };
+allow init vendor_file:file { create write };
+')
+')

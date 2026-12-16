@@ -1,0 +1,12 @@
+diff --git a/arch/arm64/boot/dts/sprd/ums9620-base.dts b/arch/arm64/boot/dts/sprd/ums9620-base.dts
+--- a/arch/arm64/boot/dts/sprd/ums9620-base.dts
++++ b/arch/arm64/boot/dts/sprd/ums9620-base.dts
+@@ -76,7 +76,7 @@
+ 			    swiotlb=1 nosoftlock rcupdate.rcu_expedited=1 rcu_nocbs=0-7
+ 			    ftrace_dump_on_oops";
+ */
+-		bootargs = "earlycon=sprd_serial,0x20210000,921600n8 console=ttyS1,921600n8 loglevel=4 hardware=uis7885 init=/init root=/dev/ram0 rw printk.devkmsg=on pcie_ports=compat swiotlb=2560 androidboot.selinux=permissive default_boot_device=soc/soc:ap-ahb/22000000.ufs ohos.required_mount.system=/dev/block/platform/soc/soc:ap-ahb/22000000.ufs/by-name/system@/usr@ext4@ro,barrier=1@wait,required,hvb ohos.required_mount.vendor=/dev/block/platform/soc/soc:ap-ahb/22000000.ufs/by-name/vendor@/vendor@ext4@ro,barrier=1@wait,required,hvb ohos.required_mount.misc=/dev/block/platform/soc/soc:ap-ahb/22000000.ufs/by-name/misc@none@none@none@wait,required";
++		bootargs = "earlycon=sprd_serial,0x20210000,921600n8 console=ttyS1,921600n8 loglevel=4 hardware=uis7885 init=/init root=/dev/ram0 rw printk.devkmsg=on pcie_ports=compat swiotlb=2560 androidboot.selinux=permissive default_boot_device=soc/soc:ap-ahb/22000000.ufs ohos.required_mount.system=/dev/block/platform/soc/soc:ap-ahb/22000000.ufs/by-name/system@/usr@erofs@ro@wait,required,hvb ohos.required_mount.vendor=/dev/block/platform/soc/soc:ap-ahb/22000000.ufs/by-name/vendor@/vendor@erofs@ro@wait,required,hvb ohos.required_mount.misc=/dev/block/platform/soc/soc:ap-ahb/22000000.ufs/by-name/misc@none@none@none@wait,required";
+ 	};
+ 
+ 	pwm_backlight: backlight {

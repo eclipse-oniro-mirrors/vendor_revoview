@@ -33,6 +33,7 @@
           "features": [
             "selinux_adapter_enforce = true",
             "selinux_adapter_extra_args = \"--product-args build_with_ohos=enable\"",
+            "selinux_adapter_special_build_selinux_gni_path = //vendor/revoview/wukong100/security_config/erofs_overlay.gni",
             "selinux_adapter_build_path = base/security/selinux_adapter/sepolicy/ohos_product:device/soc/unisoc/p7885/sepolicy/base:device/soc/unisoc/p7885/sepolicy/ext_policy:device/soc/unisoc/p7885/sepolicy/ohos_policy"
           ]
         }
