@@ -307,6 +307,10 @@
         {
             "app_dir": "/system/app/com.ohos.screenrecorder",
             "removable": false
+        },
+        {
+            "app_dir" : "/system/app/com.ohos.oneconnect.share",
+            "removable" : false
         }
     ]
 }

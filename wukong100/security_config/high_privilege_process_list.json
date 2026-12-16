@@ -125,6 +125,11 @@
             "name": "nfc_host",
             "uid": "root",
             "gid": "nfc_host"
+        },
+        {
+            "name": "file_share_service",
+            "uid": "root",
+            "gid": "root"
         }
     ]
 }
