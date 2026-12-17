@@ -12,6 +12,8 @@
 # limitations under the License.
 
 import("//build/ohos.gni")
+import("//drivers/hdf_core/adapter/uhdf2/uhdf.gni")
+import("$hdf_framework_path/tools/hc-gen/hc_gen.gni")
 
 ohos_prebuilt_etc("hdf_alsa_paths_json") {
   source = "alsa_paths.json"
@@ -58,6 +60,31 @@ ohos_prebuilt_etc("hdf_audio_adapter_json") {
   part_name = "product_wukong100"
 }
 
+# Card table read by uadm_core (audio_host.c) from HDF_CONFIG_DIR, required by the UADM path.
+ohos_prebuilt_etc("hdf_audio_cards_config_json") {
+  source = "audio_cards_config.json"
+
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir ]
+  subsystem_name = "product_wukong100"
+  part_name = "product_wukong100"
+}
+
+hc_gen("build_audio_codec_path_config") {
+  sources =
+      [ rebase_path("../../hdf_config/uhdf/audio/audio_codec_path_config.hcs") ]
+}
+
+ohos_prebuilt_etc("audio_codec_path_config.hcb") {
+  deps = [ ":build_audio_codec_path_config" ]
+  hcs_outputs = get_target_outputs(":build_audio_codec_path_config")
+  source = hcs_outputs[0]
+  relative_install_dir = "hdfconfig"
+  install_images = [ chipset_base_dir ]
+  subsystem_name = "product_wukong100"
+  part_name = "product_wukong100"
+}
+
 ohos_prebuilt_etc("audio_policy_config") {
   if (target_cpu == "arm64") {
     source = "config/arm64/audio_policy_config.xml"
@@ -80,11 +107,13 @@ ohos_prebuilt_etc("audio_policy_config_new") {
 
 group("hdf_audio_config") {
   deps = [
+    ":audio_codec_path_config.hcb",
     ":audio_policy_config",
     ":audio_policy_config_new",
     ":hdf_alsa_adapter_json",
     ":hdf_alsa_paths_json",
     ":hdf_audio_adapter_json",
+    ":hdf_audio_cards_config_json",
     ":hdf_audio_effect_json",
     ":hdf_audio_path_json",
   ]
