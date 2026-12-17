@@ -22,6 +22,7 @@
 #include "vibrator/linear_vibrator_config.hcs"
 #include "vibrator/drv2605l_linear_vibrator_config.hcs"
 #include "lcd/lcd_config.hcs"
+#include "battery/battery.hcs"
 
 root {
     module = "rockchip,wukong100_chip";
