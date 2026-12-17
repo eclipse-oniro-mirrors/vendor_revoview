@@ -490,15 +490,6 @@
       ]
     },
     {
-      "subsystem": "commonlibrary",
-      "components": [
-        {
-          "component": "qrcode_generator",
-          "features": []
-        }
-      ]
-    },
-    {
       "subsystem": "distributeddatamgr",
       "components": [
         {
