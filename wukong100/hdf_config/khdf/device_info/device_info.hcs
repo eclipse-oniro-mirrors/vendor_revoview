@@ -896,14 +896,15 @@
                 }
             }
         }
-         battery :: host {
+
+        battery :: host {
             hostName = "battery_host";
             priority = 60;
             device_battery :: device {
                 device0 :: deviceNode {
                     policy = 2;
                     priority = 60;
-                    permission = 0664;
+                    permission = 0660;
                     moduleName = "HDF_BATTERY_MANAGER";
                     serviceName = "hdf_battery";
                 }
@@ -911,7 +912,7 @@
                 device1 :: deviceNode {
                     policy = 2;
                     priority = 70;
-                    permission = 0600;
+                    permission = 0664;
                     moduleName = "HDF_CHARGER_SC8960X";
                     serviceName = "hdf_sc8960x";
                     deviceMatchAttr = "wukong100_sc8960x_charger";
@@ -920,7 +921,7 @@
                 device2 :: deviceNode {
                     policy = 2;
                     priority = 70;
-                    permission = 0600;
+                    permission = 0664;
                     moduleName = "HDF_BATTERY_UMP9620_FGU";
                     serviceName = "hdf_ump9620_fgu";
                     deviceMatchAttr = "wukong100_ump9620_fgu";
@@ -929,7 +930,7 @@
                 device3 :: deviceNode {
                     policy = 0;
                     priority = 80;
-                    permission = 0600;
+                    permission = 0664;
                     moduleName = "HDF_BATTERY_MANAGEMENT";
                     deviceMatchAttr = "wukong100_battery";
                 }
