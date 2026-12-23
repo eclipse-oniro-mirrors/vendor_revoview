@@ -1,0 +1,169 @@
+root {
+    module = "audio";
+    hdf_audio_primary_codec {
+        /*
+         * P7885 UADM codec route switch controls. 0x30F0 is a software-only
+         * pseudo register handled by p7885_uadm_codec.c (0xFFFF is a no-op in
+         * hdf_codec_driver.c). bit0: Speaker, bit1: Headphone, bit2: Earpiece,
+         * bit3: MIC, bit4: Headset MIC.
+         */
+        sapmCtrlConfig {
+            sapmCtrl_0 {
+                name = "Render Speaker Switch";
+                reg = 0x30F0;
+                rreg = 0x30F0;
+                shift = 0;
+                rshift = 0;
+                min = 0x00;
+                max = 0x01;
+                mask = 0x01;
+                invert = 0;
+                value = 0x00;
+            }
+            sapmCtrl_1 {
+                name = "Render Headphone Switch";
+                reg = 0x30F0;
+                rreg = 0x30F0;
+                shift = 1;
+                rshift = 1;
+                min = 0x00;
+                max = 0x01;
+                mask = 0x01;
+                invert = 0;
+                value = 0x00;
+            }
+            sapmCtrl_2 {
+                name = "Render Earpiece Switch";
+                reg = 0x30F0;
+                rreg = 0x30F0;
+                shift = 2;
+                rshift = 2;
+                min = 0x00;
+                max = 0x01;
+                mask = 0x01;
+                invert = 0;
+                value = 0x00;
+            }
+            sapmCtrl_3 {
+                name = "Capture MIC Switch";
+                reg = 0x30F0;
+                rreg = 0x30F0;
+                shift = 3;
+                rshift = 3;
+                min = 0x00;
+                max = 0x01;
+                mask = 0x01;
+                invert = 0;
+                value = 0x00;
+            }
+            sapmCtrl_4 {
+                name = "Capture Headset Switch";
+                reg = 0x30F0;
+                rreg = 0x30F0;
+                shift = 4;
+                rshift = 4;
+                min = 0x00;
+                max = 0x01;
+                mask = 0x01;
+                invert = 0;
+                value = 0x00;
+            }
+        }
+
+        /*
+         * All component bits are real P7885/UMP9620 AP-window registers
+         * (DAC1/DAC2, CDC0/CDC1/CDC9/CDC10, PMU1). Speaker and headphone share
+         * the HP output pair, so both switches bind to the HP PGA component.
+         */
+        /*
+         * mask is the unshifted field width; AudioUpdateCodecRegBits() applies
+         * both mask and value with the shift. HP PGA and EP PGA share reg
+         * 0x3098: HP PGA uses bits [3:2] (mask 0x03 << 2), EP PGA bits [1:0]
+         * (mask 0x03 << 0), so they are two independent fields.
+         */
+        sapmComponentConfig {
+            sapmComp_0 {
+                name = "DAC";
+                sapmType = 11; reg = 0x3054; mask = 0x01; shift = 6; invert = 0; ctrlNum = 0; ctrlName = "";
+            }
+            sapmComp_1 {
+                name = "DAC2";
+                sapmType = 11; reg = 0x3058; mask = 0x01; shift = 6; invert = 0; ctrlNum = 0; ctrlName = "";
+            }
+            sapmComp_2 {
+                name = "HP PGA";
+                sapmType = 6; reg = 0x3098; mask = 0x03; shift = 2; invert = 0; ctrlNum = 2;
+                ctrlName = ["Render Speaker Switch", "Render Headphone Switch"];
+            }
+            sapmComp_3 {
+                name = "EP PGA";
+                sapmType = 6;
+                reg = 0x3098;
+                mask = 0x03;
+                shift = 0;
+                invert = 0;
+                ctrlNum = 1;
+                ctrlName = ["Render Earpiece Switch"];
+            }
+            sapmComp_4 {
+                name = "HP OUT";
+                sapmType = 14; reg = 0x309C; mask = 0x03; shift = 2; invert = 0; ctrlNum = 0; ctrlName = "";
+            }
+            sapmComp_5 {
+                name = "EP OUT";
+                sapmType = 14; reg = 0x309C; mask = 0x01; shift = 1; invert = 0; ctrlNum = 0; ctrlName = "";
+            }
+            sapmComp_6 {
+                name = "ADC";
+                sapmType = 10; reg = 0x3074; mask = 0x01; shift = 7; invert = 0; ctrlNum = 0; ctrlName = "";
+            }
+            sapmComp_7 {
+                name = "LPGA";
+                sapmType = 6;
+                reg = 0x3078;
+                mask = 0x01;
+                shift = 1;
+                invert = 0;
+                ctrlNum = 1;
+                ctrlName = ["Capture MIC Switch"];
+            }
+            sapmComp_8 {
+                name = "RPGA";
+                sapmType = 6;
+                reg = 0x3078;
+                mask = 0x03;
+                shift = 2;
+                invert = 0;
+                ctrlNum = 1;
+                ctrlName = ["Capture Headset Switch"];
+            }
+            sapmComp_9 {
+                name = "MIC1";
+                sapmType = 13; reg = 0x3004; mask = 0x01; shift = 0; invert = 0; ctrlNum = 0; ctrlName = "";
+            }
+            sapmComp_10 {
+                name = "MIC2";
+                sapmType = 13; reg = 0x3004; mask = 0x01; shift = 3; invert = 0; ctrlNum = 0; ctrlName = "";
+            }
+            sapmComp_11 {
+                name = "HMIC BIAS";
+                sapmType = 12; reg = 0x3004; mask = 0x03; shift = 12; invert = 0; ctrlNum = 0; ctrlName = "";
+            }
+        }
+
+        /* sink, control, source */
+        routeConfig = [
+            "HP OUT",      "NULL",                    "HP PGA",
+            "HP PGA",      "Render Speaker Switch",   "DAC",
+            "HP PGA",      "Render Headphone Switch", "DAC",
+            "EP OUT",      "NULL",                    "EP PGA",
+            "EP PGA",      "Render Earpiece Switch",  "DAC2",
+
+            "ADC",         "NULL",                    "LPGA",
+            "LPGA",        "Capture MIC Switch",      "MIC1",
+            "ADC",         "NULL",                    "RPGA",
+            "RPGA",        "Capture Headset Switch",  "MIC2",
+            "MIC2",        "NULL",                    "HMIC BIAS",
+        ];
+    }
+}

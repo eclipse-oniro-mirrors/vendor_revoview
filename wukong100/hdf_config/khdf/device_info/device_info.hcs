@@ -684,165 +684,74 @@
                 }
             }
         }
-        audio :: host {
-            hostName = "audio_host";
+        /*
+         * UADM audio host. moduleName matches HdfDriverEntry.moduleName in
+         * device/board/revoview/wukong100/audio_uadm_drivers/ and serviceName
+         * matches *Name in hals/audio/audio_cards_config.json.
+         */
+        uadm_audio :: host {
+            hostName = "audio_cards";
             priority = 110;
-            device_dai :: device {
-                device_primary :: deviceNode {
-                    policy = 1;
+            card_detect :: device {
+                device_detect :: deviceNode {
+                    policy = 2;
                     priority = 50;
                     preload = 0;
-                    permission = 0666;
-                    moduleName = "DAI_RK3568";
-                    serviceName = "dai_service";
-                    deviceMatchAttr = "hdf_dai_driver";
-                }
-                device_hdmi :: deviceNode {
-                    policy = 1;
-                    priority = 50;
-                    preload = 0;
-                    permission = 0666;
-                    moduleName = "DAI_RK3568";
-                    serviceName = "hdmi_dai_service";
-                    deviceMatchAttr = "hdf_hdmi_dai_driver";
+                    permission = 0660;
+                    moduleName = "AUDIO_DEVICE_DETECT";
+                    serviceName = "hdf_audio_detect_service";
                 }
             }
-            device_codec :: device {
-                device_primary :: deviceNode {
-                    policy = 1;
-                    priority = 50;
-                    preload = 0;
-                    permission = 0666;
-                    moduleName = "CODEC_RK809";
-                    serviceName = "codec_service_0";
-                    deviceMatchAttr = "hdf_codec_driver_0";
-                }
-                device_hdmi :: deviceNode {
-                    policy = 1;
-                    priority = 50;
-                    preload = 0;
-                    permission = 0666;
-                    moduleName = "AUDIO_HDMI_CODEC";
-                    serviceName = "codec_service_1";
-                    deviceMatchAttr = "hdf_codec_driver_1";
-                }
-                device_usb :: deviceNode {
-                    policy = 1;
-                    priority = 50;
-                    preload = 2;
-                    permission = 0664;
-                    moduleName = "AUDIO_USB_CODEC";
-                    serviceName = "audio_usb_service_0";
-                }
-            }
-            device_dsp :: device {
-                device0 :: deviceNode {
-                    policy = 1;
-                    priority = 50;
-                    preload = 0;
-                    permission = 0666;
-                    moduleName = "DSP_RK3568";
-                    serviceName = "dsp_service_0";
-                    deviceMatchAttr = "hdf_dsp_driver";
-                }
-            }
-            device_dma :: device {
-                device_primary :: deviceNode {
-                    policy = 1;
-                    priority = 50;
-                    preload = 0;
-                    permission = 0666;
-                    moduleName = "DMA_RK3568";
-                    serviceName = "dma_service_0";
-                    deviceMatchAttr = "hdf_dma_driver";
-                }
-                device_hdmi :: deviceNode {
-                    policy = 1;
-                    priority = 50;
-                    preload = 0;
-                    permission = 0666;
-                    moduleName = "DMA_RK3568";
-                    serviceName = "hdmi_dma_service_0";
-                    deviceMatchAttr = "hdf_hdmi_dma_driver";
-                }
-               device_usb :: deviceNode {
-                    policy = 1;
-                    priority = 50;
-                    preload = 2;
-                    permission = 0666;
-                    moduleName = "AUDIO_USB_DMA";
-                    serviceName = "usb_dma_service_0";
-                }
-            }
-
-            device_audio :: device {
-                device_primary :: deviceNode {
+            primary_card :: device {
+                device_dma :: deviceNode {
                     policy = 2;
                     priority = 60;
                     preload = 0;
-                    permission = 0666;
-                    moduleName = "HDF_AUDIO";
-                    deviceMatchAttr = "hdf_audio_driver_0";
-                    serviceName = "hdf_audio_codec_primary_dev0";
+                    permission = 0660;
+                    moduleName = "P7885_DMA_PRIMARY";
+                    serviceName = "hdf_audio_primary_dma";
                 }
-                device_hdmi :: deviceNode {
+                device_dai :: deviceNode {
                     policy = 2;
                     priority = 60;
-                    preload = 2;
-                    permission = 0666;
-                    moduleName = "HDF_AUDIO";
-                    deviceMatchAttr = "hdf_audio_driver_1";
-                    serviceName = "hdf_audio_codec_hdmi_dev0";
+                    preload = 0;
+                    permission = 0660;
+                    moduleName = "P7885_DAI_PRIMARY";
+                    serviceName = "hdf_audio_primary_dai";
                 }
-                device_usb :: deviceNode {
+                device_codec :: deviceNode {
                     policy = 2;
                     priority = 60;
-                    preload = 2;
-                    permission = 0666;
-                    moduleName = "HDF_AUDIO";
-                    deviceMatchAttr = "hdf_audio_driver_2";
-                    serviceName = "hdf_audio_codec_usb_dev0";
+                    preload = 0;
+                    permission = 0660;
+                    moduleName = "P7885_CODEC_PRIMARY";
+                    serviceName = "hdf_audio_primary_codec";
                 }
-            }
-            device_stream :: device {
-                device0 :: deviceNode {
+                device_dsp :: deviceNode {
                     policy = 2;
-                    priority = 80;
+                    priority = 60;
                     preload = 0;
-                    permission = 0666;
-                    moduleName = "HDF_AUDIO_STREAM";
-                    serviceName = "hdf_audio_render";
-                }
-                device1 :: deviceNode {
-                    policy = 2;
-                    priority = 80;
-                    preload = 0;
-                    permission = 0666;
-                    moduleName = "HDF_AUDIO_STREAM";
-                    serviceName = "hdf_audio_capture";
+                    permission = 0660;
+                    moduleName = "P7885_DSP_PRIMARY";
+                    serviceName = "hdf_audio_primary_dsp";
                 }
             }
-            device_control :: device {
+            headset_monitor :: device {
                 device0 :: deviceNode {
-                    policy = 2;
-                    priority = 80;
+                    policy = 0;
+                    priority = 60;
                     preload = 0;
-                    permission = 0666;
-                    moduleName = "HDF_AUDIO_CONTROL";
-                    serviceName = "hdf_audio_control";
+                    permission = 0660;
+                    moduleName = "P7885_HEADSET_MONITOR";
                 }
             }
-            device_analog_headset :: device {
-                device0 :: deviceNode {
-                    policy = 1;
-                    priority = 90;
-                    preload = 0;
-                    permission = 0666;
-                    moduleName = "AUDIO_ANALOG_HEADSET";
-                    serviceName = "analog_headset_service";
-                    deviceMatchAttr = "analog_headset_attr";
-                }
-            }
+            /*
+             * usb_card_0/1/2 and hdmi_card are intentionally not configured here:
+             * CONFIG_DRIVERS_HDF_AUDIO_UADM_USB is disabled in
+             * device_board_revoview wukong100_defconfig and no HDMI_*_DRIVER
+             * module exists yet. Enable the HCS nodes, audio_cards_config.json
+             * entries, defconfig and SELinux labels together in one change.
+             */
         }
         vibrator :: host {
             hostName = "vibrator_host";

@@ -1,0 +1,24 @@
+{
+    "cards": [
+        {
+            "cardName": "hdf_audio_codec_primary_dev0",
+            "adapterName": "primary",
+            "codecName": "hdf_audio_primary_codec",
+            "dmaName": "hdf_audio_primary_dma",
+            "daiName": "hdf_audio_primary_dai",
+            "dspName": "hdf_audio_primary_dsp",
+            "description": {
+                "renderFormat": [
+                    {"bitWidth": 16, "channels": 2, "rates": [48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 96000, 192000]},
+                    {"bitWidth": 32, "channels": 2, "rates": [48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 96000, 192000]}
+                ],
+                "captureFormat": [
+                    {"bitWidth": 16, "channels": 2, "rates": [48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 96000]},
+                    {"bitWidth": 16, "channels": 1, "rates": [48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 96000]},
+                    {"bitWidth": 32, "channels": 2, "rates": [48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 96000]},
+                    {"bitWidth": 32, "channels": 1, "rates": [48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 96000]}
+                ]
+            }
+        }
+    ]
+}

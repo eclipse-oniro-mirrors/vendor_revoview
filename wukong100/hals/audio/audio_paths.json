@@ -3,31 +3,33 @@
         {
             "deep-buffer-playback": [
                 {
+                    "Speaker": [
+                        {
+                            "name": "Render Speaker Switch",
+                            "value": 1
+                        }
+                    ],
                     "Headphones": [
                         {
-                            "name": "Speaker1 Switch",
+                            "name": "Render Headphone Switch",
                             "value": 0
                         }
                     ],
-                    "Speaker": [
+                    "Earpiece": [
                         {
-                            "name": "Headphone1 Switch",
-                            "value": 1
-                        },
-                        {
-                            "name": "Headphone2 Switch",
-                            "value": 1
+                            "name": "Render Earpiece Switch",
+                            "value": 0
                         }
                     ],
                     "MIC": [
                         {
-                            "name": "RPGA MIC Switch",
+                            "name": "Capture MIC Switch",
                             "value": 1
                         }
                     ],
                     "micHs": [
                         {
-                            "name": "LPGA MIC Switch",
+                            "name": "Capture Headset Switch",
                             "value": 0
                         }
                     ]
@@ -37,29 +39,31 @@
                 {
                     "Speaker": [
                         {
-                            "name": "Speaker1 Switch",
+                            "name": "Render Speaker Switch",
                             "value": 1
                         }
                     ],
                     "Headphones": [
                         {
-                            "name": "Headphone1 Switch",
+                            "name": "Render Headphone Switch",
                             "value": 0
-                        },
+                        }
+                    ],
+                    "Earpiece": [
                         {
-                            "name": "Headphone2 Switch",
+                            "name": "Render Earpiece Switch",
                             "value": 0
                         }
                     ],
                     "MIC": [
                         {
-                            "name": "RPGA MIC Switch",
+                            "name": "Capture MIC Switch",
                             "value": 1
                         }
                     ],
                     "micHs": [
                         {
-                            "name": "LPGA MIC Switch",
+                            "name": "Capture Headset Switch",
                             "value": 0
                         }
                     ]
@@ -69,18 +73,32 @@
                 {
                     "Speaker": [
                         {
-                            "name": "Speaker1 Switch",
+                            "name": "Render Speaker Switch",
                             "value": 1
                         }
                     ],
                     "Headphones": [
                         {
-                            "name": "Headphone1 Switch",
-                            "value": 1
-                        },
+                            "name": "Render Headphone Switch",
+                            "value": 0
+                        }
+                    ],
+                    "Earpiece": [
                         {
-                            "name": "Headphone2 Switch",
+                            "name": "Render Earpiece Switch",
+                            "value": 0
+                        }
+                    ],
+                    "MIC": [
+                        {
+                            "name": "Capture MIC Switch",
                             "value": 1
+                        }
+                    ],
+                    "micHs": [
+                        {
+                            "name": "Capture Headset Switch",
+                            "value": 0
                         }
                     ]
                 }
@@ -89,29 +107,31 @@
                 {
                     "Speaker": [
                         {
-                            "name": "Speaker1 Switch",
+                            "name": "Render Speaker Switch",
                             "value": 1
                         }
                     ],
                     "Headphones": [
                         {
-                            "name": "Headphone1 Switch",
+                            "name": "Render Headphone Switch",
                             "value": 0
-                        },
+                        }
+                    ],
+                    "Earpiece": [
                         {
-                            "name": "Headphone2 Switch",
+                            "name": "Render Earpiece Switch",
                             "value": 0
                         }
                     ],
                     "MIC": [
                         {
-                            "name": "RPGA MIC Switch",
+                            "name": "Capture MIC Switch",
                             "value": 1
                         }
                     ],
                     "micHs": [
                         {
-                            "name": "LPGA MIC Switch",
+                            "name": "Capture Headset Switch",
                             "value": 0
                         }
                     ]
@@ -121,112 +141,34 @@
                 {
                     "Speaker": [
                         {
-                            "name": "Speaker1 Switch",
+                            "name": "Render Speaker Switch",
                             "value": 1
                         }
                     ],
                     "Headphones": [
                         {
-                            "name": "Headphone1 Switch",
+                            "name": "Render Headphone Switch",
                             "value": 0
-                        },
+                        }
+                    ],
+                    "Earpiece": [
                         {
-                            "name": "Headphone2 Switch",
+                            "name": "Render Earpiece Switch",
+                            "value": 0
+                        }
+                    ],
+                    "MIC": [
+                        {
+                            "name": "Capture MIC Switch",
+                            "value": 1
+                        }
+                    ],
+                    "micHs": [
+                        {
+                            "name": "Capture Headset Switch",
                             "value": 0
                         }
                     ]
-                }
-            ]
-        }
-    ],
-    "hdf_audio_codec_hdmi_dev0": [
-        {
-            "deep-buffer-playback Speaker": [
-                {
-                    "name": "DACL Left Speaker Mixer",
-                    "value": 1
-                },
-                {
-                    "name": "DACR Left Speaker Mixer",
-                    "value": 1
-                }
-            ],
-            "headphones": [
-                {
-                    "name": "Speaker1 Switch",
-                    "value": 1
-                },
-                {
-                    "name": "Headphone1 Switch",
-                    "value": 0
-                },
-                {
-                    "name": "Headphone2 Switch",
-                    "value": 0
-                }
-            ],
-            "Speaker": [
-                {
-                    "name": "Speaker1 Switch",
-                    "value": 0
-                },
-                {
-                    "name": "Headphone1 Switch",
-                    "value": 1
-                },
-                {
-                    "name": "Headphone2 Switch",
-                    "value": 1
-                }
-            ],
-            "deep-buffer-playback headphones": [
-                {
-                    "name": "DACL Left Speaker Mixer",
-                    "value": 1
-                },
-                {
-                    "name": "DACR Left Speaker Mixer",
-                    "value": 1
-                }
-            ],
-            "deep-buffer-playback mic": [
-                {
-                    "name": "DACL Left Speaker Mixer",
-                    "value": 1
-                },
-                {
-                    "name": "DACR Left Speaker Mixer",
-                    "value": 1
-                }
-            ],
-            "deep-buffer-playback micHs": [
-                {
-                    "name": "DACL Left Speaker Mixer",
-                    "value": 1
-                },
-                {
-                    "name": "DACR Left Speaker Mixer",
-                    "value": 1
-                }
-            ],
-            "mic": [
-                {
-                    "name": "LPGA MIC Switch",
-                    "value": 0
-                },
-                {
-                    "name": "RPGA MIC Switch",
-                    "value": 1
-                }
-            ],
-            "micHs": [
-                {
-                    "name": "LPGA MIC Switch",
-                    "value": 1
-                },
-                {
-                    "name": "RPGA MIC Switch",
-                    "value": 0
                 }
             ]
         }

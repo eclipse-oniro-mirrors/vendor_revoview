@@ -314,6 +314,14 @@
                     serviceName = "audio_hdi_pnp_service";
                 }
             }
+            audio_detect_device :: device {
+                device0 :: deviceNode {
+                    policy = 2;
+                    priority = 110;
+                    moduleName = "libhdi_audio_card_detect.z.so";
+                    serviceName = "audio_card_detect_service";
+                }
+            }
             idl_audio_device :: device {
                 device0 :: deviceNode {
                     policy = 2;
