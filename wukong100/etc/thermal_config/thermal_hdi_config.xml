@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 SwanLink (Jiangsu) Technology Development Co., LTD.
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<thermal version="0.01" product="wukong100">
+
+    <base>
+        <item tag="sim_tz" value="0"/>
+    </base>
+
+    <!-- wukong100 real sensors: only the thermal zones actually registered in
+         /sys/class/thermal are usable. On this kernel the registered zones are
+         sc8551x-standalone (charger), bcl-thmzone (BCL level, not a temperature)
+         and battery (battery NTC temperature). board-thmzone/chg-thmzone exist only
+         in the device tree and are not registered as /sys/class/thermal zones. -->
+    <polling name="thermal">
+        <group name="actual" interval="30000">
+            <thermal_zone type="battery"/>
+            <thermal_zone type="sc8551x-standalone" replace="charger"/>
+        </group>
+    </polling>
+
+    <polling name="fan">
+        <group name="actual" interval="30000">
+            <thermal_zone type="soc-thmzone"/>
+            <thermal_zone type="gpu-thmzone"/>
+            <thermal_zone type="fan"/>
+        </group>
+    </polling>
+
+    <tracing outpath="/data/log/thermal/thermal-log">
+        <node>
+            <title path="sys/class/thermal/thermal_zone0/type"/>
+            <value path="sys/class/thermal/thermal_zone0/temp"/>
+        </node>
+        <node>
+            <title name="gpu-thermal"/>
+            <value path="sys/class/thermal/thermal_zone1/temp"/>
+        </node>
+    </tracing>
+
+    <isolate>
+        <group name="actual">
+            <thermal_node type="soc" />
+        </group>
+    </isolate>
+
+    <fan>
+        <group name="actual">
+            <pwm_node path="" max="255"/>
+        </group>
+    </fan>
+</thermal>

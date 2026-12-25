@@ -18,4 +18,5 @@
     <plugin libpath="libframe_aware_plugin.z.so" switch="1" />
     <plugin libpath="libcomponent_sched_plugin.z.so" switch="1" />
     <plugin libpath="libcgroup_sched.z.so" switch="1" />
+    <plugin libpathexe="libsocperf_executor_plugin.z.so" switch="1" />
 </pluginlist>

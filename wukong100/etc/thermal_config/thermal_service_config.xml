@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (c) 2026 SwanLink (Jiangsu) Technology Development Co., LTD.
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+  -->
+
+<thermal version="0.01" product="wukong100">
+    <base>
+        <item tag="history_temp_count" value="10"/>
+        <item tag="temperature_query_enum" value="soc,battery,shell,cpu,charger,ambient,ap,pa"/>
+        <item tag="sim_tz" value="0"/>
+    </base>
+
+    <level>
+        <sensor_cluster name="screenoff_charge" sensor="battery">
+            <state screen="0" charge="1"/>
+            <item level="1" threshold="40000" threshold_clr="38000"/>
+            <item level="2" threshold="43000" threshold_clr="41000"/>
+        </sensor_cluster>
+        <sensor_cluster name="base_safe" sensor="battery,charger,cpu,soc">
+            <item level="1" threshold="40000,38000,30000,40000" threshold_clr="38000,36000,28000,38000"/>
+            <item level="2" threshold="43000,41000,32000,42000" threshold_clr="41000,39000,30000,40000"/>
+            <item level="3" threshold="46000,44000,34000,44000" threshold_clr="44000,42000,32000,42000"/>
+            <item level="4" threshold="48000,46000,36000,46000" threshold_clr="46000,44000,34000,44000"/>
+        </sensor_cluster>
+        <sensor_cluster name="warm_5G" sensor="pa" aux_sensor="ambient">
+            <item level="1" threshold="40000" threshold_clr="38000" aux_trigger_range="5000_35000"/>
+            <item level="2" threshold="43000" threshold_clr="41000" aux_trigger_range="5000_35000"/>
+            <item level="3" threshold="45000" threshold_clr="44000" aux_trigger_range="5000_35000"/>
+        </sensor_cluster>
+        <sensor_cluster name="warm_safe" sensor="ap,soc" aux_sensor="ambient,shell">
+            <item level="1" threshold="75000,30000" threshold_clr="71000,28000" aux_trigger_range="0_900000,0_40000"/>
+        </sensor_cluster>
+        <sensor_cluster name="high_safe" sensor="shell">
+            <item level="1" threshold="40000" threshold_clr="38000" temp_rise_rate="1.5"/>
+            <item level="2" threshold="43000" threshold_clr="41000" temp_rise_rate="1.5"/>
+            <item level="3" threshold="46000" threshold_clr="44000" temp_rise_rate="1.5"/>
+            <item level="4" threshold="48000" threshold_clr="47000" temp_rise_rate="1.5"/>
+        </sensor_cluster>
+        <sensor_cluster name="cold_safe" sensor="battery,soc" desc="1">
+            <item level="1" threshold="-9000,-8000" threshold_clr="-6000,-5000"/>
+            <item level="2" threshold="-14000,-13000" threshold_clr="-11000,-10000"/>
+            <item level="3" threshold="-19000,-18000" threshold_clr="-16000,-15000"/>
+            <item level="4" threshold="-21000,-20000" threshold_clr="-20000,-19000"/>
+        </sensor_cluster>
+    </level>
+
+    <state>
+        <item name="scene" param="cam,call,game,test"/>
+        <item name="screen"/>
+        <item name="charge"/>
+    </state>
+
+    <action>
+        <item name="airplane"/>
+        <!-- Frequency caps go through the SR-08 single exit. The `protocol` attribute selects the
+             action CLASS (thermal_action_manager.cpp: a non-empty item->protocol is passed to
+             ThermalActionFactory::Create as the class), while `name` stays the policy binding key,
+             so <cpu_big>/<gpu> under <policy> still resolve to these items. param = resId|fallback,
+             parsed by ActionSocPerfResource::InitParams (RESID_IDX=0, FALLBACK_IDX=1). Ids and
+             fallbacks come from /vendor/etc/soc_perf/socperf_resource_config.xml on this board:
+               1001 = policy0 max (2184000), 1401 = policy4 max (2301000),
+               1701 = policy7 max (2704000), 2001 = gpu max (850000000 Hz).
+             Routing through socperf_resource is required: ActionCpuBig/ActionGpu ignore param and
+             use the constants.h tags (LIM_CPU_BIG_ID=1005, LIM_CPU_MED_ID=1003, LIM_GPU_ID=1021),
+             none of which exist in this board's socperf table, so those caps were silently
+             dropped. Only ActionSocPerfResource calls PerfCapArbiter::SetCap.
+             Units: CPU policy values are kHz (same unit as the socperf CPU nodes); GPU policy
+             values are Hz, because socperf resource 2001 measures Hz. -->
+        <item name="cpu_big" protocol="socperf_resource" param="1701|2704000"/>
+        <item name="cpu_med" protocol="socperf_resource" param="1401|2301000"/>
+        <item name="cpu_lit" protocol="socperf_resource" param="1001|2184000"/>
+        <item name="gpu" protocol="socperf_resource" param="2001|850000000"/>
+        <item name="boost" event="1"/>
+        <item name="isolate" event="1"/>
+        <item name="lcd"/>
+        <item name="volume" uid="2001,2002"/>
+        <item name="current_sc" protocol="current" param="sc" event="1"/>
+        <item name="current_buck" protocol="current" param="buck" event="1"/>
+        <item name="voltage_sc" protocol="voltage" param="sc" event="1"/>
+        <item name="voltage_buck" protocol="voltage" param="buck" event="1"/>
+        <item name="process_ctrl" param="32,64,128,256" event=""/>
+        <item name="shut_down" event="0"/>
+        <item name="thermallevel" event="1"/>
+        <item name="popup"/>
+        <item name="test"/>
+    </action>
+
+    <policy>
+        <config name="base_safe" level="1">
+            <airplane>0</airplane>
+            <lcd>1.00</lcd>
+            <lcd scene="cam">0.99</lcd>
+            <lcd scene="call">0.98</lcd>
+            <lcd scene="game">0.97</lcd>
+            <lcd scene="test">0.91</lcd>
+            <cpu_big>1992000</cpu_big>
+            <cpu_med>1991500</cpu_med>
+            <cpu_lit>1991200</cpu_lit>
+            <test>99999</test>
+            <process_ctrl>3</process_ctrl>
+            <cpu_big scene="cam" charge="1">1991800</cpu_big>
+            <cpu_big scene="cam" charge="0">1991600</cpu_big>
+            <gpu screen="0">512000000</gpu>
+            <gpu screen="1">512000000</gpu>
+            <thermallevel>1</thermallevel>
+            <current_sc>1800</current_sc>
+            <current_sc scene="cam">1200</current_sc>
+            <current_buck>1200</current_buck>
+            <voltage_sc>4000</voltage_sc>
+            <voltage_buck>3000</voltage_buck>
+            <volume>1.0</volume>
+            <boost>1</boost>
+            <isolate>0</isolate>
+        </config>
+        <config name="base_safe" level="2">
+            <airplane>1</airplane>
+            <lcd>0.90</lcd>
+            <lcd scene="cam">0.89</lcd>
+            <lcd scene="call">0.88</lcd>
+            <lcd scene="game">0.87</lcd>
+            <cpu_big>1991000</cpu_big>
+            <cpu_med>1990500</cpu_med>
+            <cpu_lit>1990200</cpu_lit>
+            <process_ctrl>2</process_ctrl>
+            <cpu_big scene="cam" charge="1">1990800</cpu_big>
+            <cpu_big scene="cam" charge="0">1990600</cpu_big>
+            <gpu screen="0">512000000</gpu>
+            <gpu screen="1">384000000</gpu>
+            <thermallevel>2</thermallevel>
+            <current_sc>1500</current_sc>
+            <current_sc scene="cam">1000</current_sc>
+            <current_buck>1000</current_buck>
+            <voltage_sc>3000</voltage_sc>
+            <voltage_buck>2000</voltage_buck>
+            <volume>0.8</volume>
+            <boost>1</boost>
+            <isolate>1</isolate>
+        </config>
+        <config name="base_safe" level="3">
+            <lcd>0.80</lcd>
+            <lcd scene="cam">0.79</lcd>
+            <lcd scene="call">0.78</lcd>
+            <lcd scene="game">0.77</lcd>
+            <cpu_big>1990000</cpu_big>
+            <cpu_med>1989500</cpu_med>
+            <cpu_lit>1989200</cpu_lit>
+            <process_ctrl>1</process_ctrl>
+            <cpu_big scene="cam" charge="1">1989800</cpu_big>
+            <cpu_big scene="cam" charge="0">1989600</cpu_big>
+            <gpu screen="0">384000000</gpu>
+            <gpu screen="1">384000000</gpu>
+            <thermallevel>3</thermallevel>
+            <current_sc>1300</current_sc>
+            <current_sc scene="cam">800</current_sc>
+            <current_buck>800</current_buck>
+            <voltage_sc>2000</voltage_sc>
+            <voltage_buck>1000</voltage_buck>
+            <volume>0.7</volume>
+            <shut_down>1</shut_down>
+            <boost>0</boost>
+            <isolate>2</isolate>
+        </config>
+        <config name="warm_5G" level="1">
+            <lcd>0.70</lcd>
+            <thermallevel>4</thermallevel>
+            <process_ctrl>2</process_ctrl>
+        </config>
+        <config name="warm_5G" level="2">
+            <lcd>0.60</lcd>
+            <process_ctrl>3</process_ctrl>
+            <thermallevel>5</thermallevel>
+        </config>
+        <config name="warm_5G" level="3">
+            <thermallevel>7</thermallevel>
+        </config>
+        <config name="warm_safe" level="1">
+            <process_ctrl screen="1">3</process_ctrl>
+            <shut_down screen="1">1</shut_down>
+            <thermallevel>6</thermallevel>
+        </config>
+        <config name="cold_safe" level="1">
+            <current_sc>1850</current_sc>
+            <thermallevel>0</thermallevel>
+        </config>
+        <config name="cold_safe" level="2">
+            <current_sc>1550</current_sc>
+            <thermallevel>0</thermallevel>
+        </config>
+        <config name="cold_safe" level="3">
+            <current_sc>1150</current_sc>
+            <thermallevel>0</thermallevel>
+        </config>
+    </policy>
+
+    <fan>
+        <sensor_cluster name="fan_fault_detect" sensor="soc,gpu,fan">
+            <item fault="1" threshold="50000,50000,500"/>
+            <item fault="2" threshold="30000,30000,1500"/>
+        </sensor_cluster>
+    </fan>
+
+    <idle name="charging">
+        <thermallevel>1</thermallevel>  <!-- thermal level is equal or less than 1 -->
+        <soc>80</soc> <!-- battery soc is equal or more than 80% -->
+        <charging>1</charging> <!-- battery is charging -->
+        <current>1000</current> <!-- battery charging current is equal or more than 1000mA -->
+    </idle>
+    <!-- Power/thermal linkage: verification profile -->
+    <linkage enable="1"
+             lease_ms="60000"
+             renew_ms="30000"
+             cooldown_ms="5000"
+             snapshot_path="/data/service/el0/thermal/linkage_snapshot"
+             charge_protocol="thermal_linkage">
+        <charge_limit level="2" current="1500" voltage="4000"/>
+        <charge_limit level="3" current="1000" voltage="3000"/>
+        <mode_offset mode="601" offset="-3000"/>
+        <mode_offset mode="602" offset="3000"/>
+        <!-- SR-08: single frequency-cap exit. Resource ids come from the board socperf config
+             (/vendor/etc/soc_perf/socperf_resource_config.xml):
+               1001 = policy0 max_freq, 1401 = policy4 max_freq,
+               1701 = policy7 max_freq, 2001 = gpu max_freq.
+             fallback = the resource's unrestricted top value, used when no demand is active. -->
+        <perf_cap>
+            <cpu_big res_id="1701" fallback="2704000"/>
+            <cpu_med res_id="1401" fallback="2301000"/>
+            <cpu_lit res_id="1001" fallback="2184000"/>
+            <gpu res_id="2001" fallback="850000000"/>
+        </perf_cap>
+    </linkage>
+
+    <!-- dayu600 硬件无风扇：无 fan 热区、无 hwmon、pwm 仅为 sim 普通文件、HDI actual 节点 path 为空。
+         故此处保持 enable="0"，风扇执行器不参与仲裁；曲线仅作带风扇机型模板保留。 -->
+    <fan_control enable="0"
+                 owner="user"
+                 start_duty="20"
+                 up_lead="3000"
+                 charge_up_lead="5000"
+                 down_hyst="5000"
+                 step_interval="1000"
+                 verify_delay="3000"
+                 stall_ratio="60"
+                 max_level="5"
+                 powersave_max_level="3"
+                 extreme_max_level="2"
+                 suspend_keep_temp="45000"
+                 suspend_min_pwm="-1">
+        <curve level="0" duty="0"/>
+        <curve level="1" duty="25"/>
+        <curve level="2" duty="40"/>
+        <curve level="3" duty="55"/>
+        <curve level="4" duty="70"/>
+        <curve level="5" duty="100"/>
+        <!-- Calibrated to the thermal policy level boundaries, so the drop condition
+             "temp <= threshold(fanLevel) - down_hyst" is reachable inside the fan's own band.
+             Without these the code falls back to DEFAULT_THRESHOLD, which must stay in sync. -->
+        <threshold level="1" temp="37000"/>
+        <threshold level="2" temp="42000"/>
+        <threshold level="3" temp="46000"/>
+        <threshold level="4" temp="48000"/>
+        <threshold level="5" temp="52000"/>
+    </fan_control>
+</thermal>

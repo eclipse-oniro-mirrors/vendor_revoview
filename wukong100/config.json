@@ -208,6 +208,23 @@
       ]
     },
     {
+      "subsystem": "powermgr",
+      "components": [
+        {
+          "component": "thermal_manager",
+          "features": [
+            "thermal_manager_power_linkage_enable = true"
+          ]
+        },
+        {
+          "component": "power_manager",
+          "features": [
+            "power_manager_feature_thermal_mode_admission = true"
+          ]
+        }
+      ]
+    },
+    {
       "subsystem": "product_wukong100",
       "components": [
         {
