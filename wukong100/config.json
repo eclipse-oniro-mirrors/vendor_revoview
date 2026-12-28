@@ -144,6 +144,12 @@
           ]
         },
         {
+          "component": "drivers_peripheral_battery",
+          "features": [
+            "drivers_peripheral_battery_hdf_backend = true"
+          ]
+        },
+        {
           "component": "drivers_peripheral_codec",
           "features": [
             "drivers_peripheral_codec_feature_support_omx_extend_test = true",

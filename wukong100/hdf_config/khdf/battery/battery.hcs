@@ -1,0 +1,84 @@
+root {
+    battery {
+        match_attr = "wukong100_battery";
+        deviceId = 1;
+        gaugeRef = &root.fgu;
+        configVersion = 2;
+        batteryName = "YLY 3295110";
+        fullCapacityMah = 5108;
+        internalResistanceUohm = 164000;
+        technology = "Li-poly";
+        chargerRef = &root.charger;
+
+        samplingPolicy {
+            policy = "adaptive";
+        }
+
+        estimatorPolicy {
+            estimator = 0;
+            publishEstimate = 0;
+            integrationMaxGapMs = 10000;
+            restCurrentUa = 50000;
+            restTimeMs = 300000;
+            restCorrectionIntervalMs = 60000;
+            restCorrectionPermille = 5;
+            displayStepMs = 60000;
+        }
+
+        ocvTable = [
+            3400000, 0, 3662000, 50, 3697000, 100, 3724000, 150,
+            3749000, 200, 3769000, 250, 3786000, 300, 3803000, 350,
+            3822000, 400, 3845000, 450, 3875000, 500, 3921000, 550,
+            3974000, 600, 4020000, 650, 4069000, 700, 4122000, 750,
+            4179000, 800, 4238000, 850, 4296000, 900, 4351000, 950,
+            4387000, 1000
+        ];
+    }
+
+    fgu {
+        match_attr = "wukong100_ump9620_fgu";
+        deviceId = 2;
+        role = 0;
+        configVersion = 2;
+        chipName = "UMP9620";
+        enableSampling = 1;
+        batteryRef = &root.battery;
+    }
+
+    charger {
+        match_attr = "wukong100_sc8960x_charger";
+        deviceId = 3;
+        role = 1;
+        configVersion = 2;
+        chipName = "SC8960x";
+        inputType = "usb";
+        enableSampling = 1;
+        i2cBus = 6;
+        i2cAddress = 0x6b;
+        chipId = 0x18;
+        chargeVoltageUv = 4432000;
+        chargeCurrentUa = 1980000;
+        inputCurrentUa = 2000000;
+
+        chargePolicy {
+            policy = "standard";
+            mode = 1;
+            profileVerified = 1;
+            diagnosticIntervalMs = 10000;
+            minVoltageUv = 2500000;
+            prechargeVoltageUv = 3000000;
+            prechargeCurrentUa = 120000;
+            voltageHysteresisUv = 30000;
+            terminationCurrentUa = 150000;
+            rechargeDropUv = 200000;
+            topOffMarginUv = 62000;
+            coldDeciC = 0;
+            hotDeciC = 450;
+            temperatureHysteresisDeciC = 20;
+            topOffHoldMs = 30000;
+            prechargeTimeoutMs = 1800000;
+            chargeTimeoutMs = 86400000;
+            sampleMaxAgeMs = 10000;
+        }
+    }
+}
