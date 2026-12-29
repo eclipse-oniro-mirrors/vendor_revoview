@@ -166,6 +166,20 @@
           ]
         },
         {
+          "component": "external_device_manager",
+          "features": [
+            "external_device_manager_enable_service = false"
+          ],
+          "syscap":[
+            "SystemCapability.Driver.DDK.Extension = false",
+            "SystemCapability.Driver.ExternalDevice = false",
+            "SystemCapability.Driver.HID.Extension = false",
+            "SystemCapability.Driver.SCSI.Extension = false",
+            "SystemCapability.Driver.USB.Extension = false",
+            "SystemCapability.Driver.UsbSerial.Extension = false"
+          ]
+        },
+        {
           "component": "hdf_core",
           "features": [
             "hdf_core_platform_test_support = false",
