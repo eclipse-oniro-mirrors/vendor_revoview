@@ -518,6 +518,12 @@
           "syscap": [
             "SystemCapability.Window.SessionManager = true"
           ]
+        },
+        {
+          "component": "scene_board",
+          "features": [
+            "scene_board_feature_product = phone"
+          ]
         }
       ]
     },
