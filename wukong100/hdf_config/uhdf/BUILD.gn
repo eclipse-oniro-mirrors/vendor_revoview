@@ -13,6 +13,12 @@
 
 import("//build/ohos.gni")
 import("//drivers/hdf_core/adapter/uhdf2/hcs/hcs.gni")
+# redisp begin
+# The device configuration of the Redisp display path is selected by one
+# argument, which is false by default. With false no block between these
+# marks acts.
+import("//device/soc/unisoc/p7885/hardware/display/redisp.gni")
+# redisp end
 
 hdf_hcb("hdf_default.hcb") {
   source = "./hdf.hcs"
@@ -32,7 +38,26 @@ ohos_prebuilt_etc("hdf_peripheral.cfg") {
   install_images = [ chipset_base_dir ]
   subsystem_name = "product_wukong100"
   part_name = "product_wukong100"
+  # redisp begin
+  # The same file with the brightness node of the Redisp backlight.
+  if (redisp_wukong100_kernel) {
+    source = "redisp/hdf_peripheral.cfg"
+  }
+  # redisp end
 }
+# redisp begin
+
+# /dev/redisp0 for composer_host, and with the CMA profile the heap for
+# allocator_host.
+if (redisp_wukong100_kernel) {
+  ohos_prebuilt_etc("wukong100_ueventd_config") {
+    source = "redisp/ueventd.config"
+    install_images = [ chipset_base_dir ]
+    subsystem_name = "product_wukong100"
+    part_name = "product_wukong100"
+  }
+}
+# redisp end
 
 group("hdf_config") {
   deps = [
@@ -40,4 +65,9 @@ group("hdf_config") {
     ":hdf_devhost.cfg",
     ":hdf_peripheral.cfg",
   ]
+  # redisp begin
+  if (redisp_wukong100_kernel) {
+    deps += [ ":wukong100_ueventd_config" ]
+  }
+  # redisp end
 }
